@@ -1,5 +1,5 @@
 ### Menu
-- [使用者必读注意事项](Attention.md)
+- [使用者必读注意事项](Attention)
 - [代码生成器配置说明](./CodeMakerDiscription.md)
 - [查询](./Select.md)
 - [关联查询](./JoinQuery.md)
