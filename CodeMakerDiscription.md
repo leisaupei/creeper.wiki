@@ -25,11 +25,12 @@
 			},
 			"FieldIgnore": { //字段忽略, 控制返回与插入, 在特性中声明忽略的成员
 				"Insert": [ "class.grade.id" ], 
-				"Returning": [ "class.grade.id" ]
+				"Returning": [ "class.grade.id" ], 
+				"Update": [ "class.grade.id" ]
 			}
 		}
 	},
-	"CreeperNugetVersion": "1.0.6", //引用creeper版本号，一般不需要操作，作者会迭代
+	"CreeperNugetVersion": "1.1.0", //引用creeper版本号，一般不需要操作，作者会迭代
 	"ModelSuffix": "Model", //实体类后缀，生成实体类会加此后缀
 	"ModelNamespace": "Model", //生成实体类命名空间后缀，一般是项目名称+DbStandardSuffix+此参数
 	"DbStandardSuffix": "Entity", //项目名称区分后缀 项目名称+此后缀
