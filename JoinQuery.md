@@ -4,11 +4,11 @@
 示例实体类
 ``` C#
 //学生表
-[CreeperDbTable(@"""public"".""student""", typeof(DbMain))]
-public partial class StudentModel : ICreeperDbModel
+[CreeperTable(@"""public"".""student""")]
+public partial class StudentModel : ICreeperModel
 {
     //唯一键
-    [CreeperDbColumn(Primary = true)]
+    [CreeperColumn(IsPrimary = true)]
     public Guid Id { get; set; }
     //学号
     public string Name { get; set; }
@@ -20,20 +20,20 @@ public partial class StudentModel : ICreeperDbModel
     public Guid Grade_id { get; set; }
 }
 //班级表
-[CreeperDbTable(@"""public"".""grade""", typeof(DbMain))]
-public partial class GradeModel : ICreeperDbModel
+[CreeperTable(@"""public"".""grade""")]
+public partial class GradeModel : ICreeperModel
 {
-    [CreeperDbColumn(Primary = true)]
+    [CreeperColumn(IsPrimary = true)]
     public Guid Id { get; set; }
     //班级名称
     public string Name { get; set; }
     public Guid Teacher_id { get; set; }
 }
 //教师表
-[CreeperDbTable(@"""public"".""teacher""", typeof(DbMain))]
-public partial class TeacherModel : ICreeperDbModel
+[CreeperTable(@"""public"".""teacher""")]
+public partial class TeacherModel : ICreeperModel
 {
-    [CreeperDbColumn(Primary = true)]
+    [CreeperColumn(IsPrimary = true)]
     public Guid Id { get; set; }
     //班级名称
     public string Name { get; set; }

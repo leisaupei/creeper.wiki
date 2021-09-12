@@ -2,8 +2,12 @@
 # 文档完善中...
 # Creeper介绍
 [![Creeper](https://img.shields.io/nuget/v/Creeper.svg?label=Creeper&logo=nuget)](https://www.nuget.org/packages/Creeper)
-[![Creeper.PostgreSql](https://img.shields.io/nuget/v/Creeper.PostgreSql.svg?label=Creeper.PostgreSql&logo=nuget)](https://www.fuget.org/packages/Creeper.PostgreSql)
-
+[![Creeper.Access](https://img.shields.io/nuget/v/Creeper.Access.svg?label=Creeper.Access&logo=nuget)](https://www.nuget.org/packages/Creeper.Access)
+[![Creeper.MySql](https://img.shields.io/nuget/v/Creeper.MySql.svg?label=Creeper.MySql&logo=nuget)](https://www.nuget.org/packages/Creeper.MySql)
+[![Creeper.Oracle](https://img.shields.io/nuget/v/Creeper.Oracle.svg?label=Creeper.Oracle&logo=nuget)](https://www.nuget.org/packages/Creeper.Oracle)
+[![Creeper.PostgreSql](https://img.shields.io/nuget/v/Creeper.PostgreSql.svg?label=Creeper.PostgreSql&logo=nuget)](https://www.nuget.org/packages/Creeper.PostgreSql)
+[![Creeper.Sqlite](https://img.shields.io/nuget/v/Creeper.Sqlite.svg?label=Creeper.Sqlite&logo=nuget)](https://www.nuget.org/packages/Creeper.Sqlite)
+[![Creeper.SqlServer](https://img.shields.io/nuget/v/Creeper.SqlServer.svg?label=Creeper.SqlServer&logo=nuget)](https://www.nuget.org/packages/Creeper.SqlServer)
 1. 基于.NetStandard2.1的轻量级ORM框架。
 2. 适配多种支持的不同种类数据库开发场景。
 3. 自带Entity生成器，一键即可生成数据库模型代码。
@@ -14,33 +18,7 @@
 
 # 如何开始？
 
-引用Nuget包 [Creeper.PostgreSql](https://www.nuget.org/packages/Creeper.PostgreSql/)
-> 最终版本会有Creeper.SqlServer与Creeper.MySql
-
-## 配置代码生成器
-### 参数
-
-- ``-o`` 输出路径
-- ``-p`` 项目名称
-- ``-s`` 是否在目标目录创建.sln解决方案文件
-- ``--b`` 构建连接字符串，params参数，需要写在末尾
-  - ``source`` 数据库ip+端口/路径/地址
-  - ``pwd`` 数据库密码
-  - ``user`` 数据库登录用户
-  - ``db`` 数据库名称，不需要指定数据库的可留空。如：access/oracle/sqlite
-  - ``name`` 数据库名称，用于生成名称参数，留空默认是@type的值
-  - ``type`` 数据库类型，postgresql/mysql/sqlserver/access/sqlite/oracle
-  - ``provider`` access需要填写其余忽略
-### Build
-- 单个
-``` 
-dotnet bin\Debug\net5.0\Creeper.Generator.dll -o D:\TestCreeper -p TestCreeper -s t --b source=localhost:5432;user=postgres;pwd=123456;db=postgres;type=postgresql
-```
-- 多个
-```
-dotnet bin\Debug\net5.0\Creeper.Generator.dll -o D:\TestCreeper -p TestCreeper -s t --b host=localhost:5432;user=postgres;pwd=123456;db=postgres;name=MyPgTest;type=postgresql host=localhost:3306;user=mysql;pwd=123456;db=mysql_db;name=MySqlTest;type=mysql
-```
-> 更多忽略配置可查看[generator/Creeper.Generator/appsettings.json](https://github.com/leisaupei/creeper/blob/main/generator/Creeper.Generator/appsettings.json)或参阅[代码生成器配置说明](CodeMakerDiscription)
+推荐使用[DB First工具](DB-First)直接开始
 ## 配置DbContext
 
 ### Startup

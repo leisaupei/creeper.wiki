@@ -1,10 +1,10 @@
 # 查询
 ``` C#
-[CreeperDbTable(@"""public"".""student""", typeof(DbMain))]
-public partial class StudentModel : ICreeperDbModel
+[CreeperTable(@"""public"".""student""")]
+public partial class StudentModel : ICreeperModel
 {
     //唯一键
-    [CreeperDbColumn(Primary = true)] 
+    [CreeperColumn(IsPrimary = true)] 
     public Guid Id { get; set; }
     //学号, 唯一键
     public string Stu_no { get; set; }

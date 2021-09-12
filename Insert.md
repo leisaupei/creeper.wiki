@@ -1,11 +1,11 @@
 # 插入
 示例实体类
 ``` C#
-[CreeperDbTable(@"""public"".""people""", typeof(DbMain))]
-public partial class PeopleModel : ICreeperDbModel
+[CreeperTable(@"""public"".""people""")]
+public partial class PeopleModel : ICreeperModel
 {
     //唯一键
-    [CreeperDbColumn(Primary = true)] 
+    [CreeperColumn(IsPrimary = true)] 
     public Guid Id { get; set; }
     //年龄
     public int Age { get; set; }

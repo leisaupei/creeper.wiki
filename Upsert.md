@@ -1,12 +1,12 @@
 # 增补
 示例实体类
 ``` C#
-[CreeperDbTable(@"""public"".""people""", typeof(DbMain))]
-public partial class PeopleModel : ICreeperDbModel
+[CreeperTable(@"""public"".""people""")]
+public partial class PeopleModel : ICreeperModel
 {
     //唯一键
     //自增整型主键此处为
-    [CreeperDbColumn(Primary = true, Identity = true)] 
+    [CreeperColumn(IsPrimary = true, IsIdentity = true)] 
     public int Id { get; set; }
     //年龄
     public int Age { get; set; }

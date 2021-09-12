@@ -39,7 +39,7 @@ _context.Transaction(execute =>
 ```
 等价于
 ``` C#
-ICreeperDbExecute execute = _context.BeginTransaction();
+ICreeperExecute execute = _context.BeginTransaction();
 try
 {
     long total = execute.Select<StudentModel>().Count();
