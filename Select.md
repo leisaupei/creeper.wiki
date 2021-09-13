@@ -53,12 +53,12 @@ List<(string stuNo, string name)> stu = _context.Select<StudentModel>().ToList<(
 
 ## 查询返回类型
 > 使用的泛型FristOrDefault也同样支持
-- #### 元组接收
+### 元组接收
 ``` C#
 List<(string stuNo, string name)> stu = _context.Select<StudentModel>().ToList<(string, string)>(@"a.""stu_no"", a.""name""");
 ```
 > ToList参数是SQL语句中的返回字段
-- #### class接收
+### class接收
 
 ``` C#
 public class StuInfoModel
@@ -69,7 +69,7 @@ public class StuInfoModel
 List<StuInfoModel> stus = _context.Select<StudentModel>().ToList<StuInfoModel>(@"a.""stu_no"", a.""name""");
 ```
 > 定义的变量自动匹配，名称需要与返回的列名一致，大小写忽略
-- #### IDictionary接收
+### IDictionary接收
 ``` C#
 List<Hashtable> stus = _context.Select<StudentModel>().ToList<Hashtable>(@"a.""stu_no"", a.""name""");
 ```
@@ -79,7 +79,7 @@ List<Dictonary<string, object>> stus = _context.Select<StudentModel>()
     .ToList<Dictonary<string, object>>(@"a.""stu_no"", a.""name""");
 ```
 
-## 关联查询UnionToList/FirstOrDefaultUnion
+## 关联查询ToListUnion/FirstOrDefaultUnion
 > 用法见[关联查询](JoinQuery)
 ## 自定义查询ToListPipe/FirstOrDefaultPipe
 > 用法见[自定义查询](CustomQuery)
@@ -110,12 +110,12 @@ decimal avgAge = _context.Select<StudentModel>().Avg<decimal>(a => a.Age, 0);
 ## 排序OrderBy(升序)/OrderByDescending(降序)
 多个`OrderBy`/`OrderByDescending`方法以','分隔输出
 ### 单级排序
-查询people表根据Create_time降序后返回第1条记录
+查询`people`表根据`Create_time`降序后返回第1条记录
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().OrderByDescending(a => a.Create_time).FirstOrDefault();
 ```
 ### 多级排序
-查询people表根据Create_time降序后再根据Stu_no升序返回第1条记录
+查询`people`表根据`Create_time`降序后再根据`Stu_no`升序返回第1条记录
 ``` C#
 //order by a."create_time" desc, order by a."stu_no" asc
 //OrderBy方法也可使用字符串传入
@@ -165,7 +165,7 @@ List<StudentModel> stus = _context.Select<StudentModel>().OrderBy(a => a.Stu_no)
 
 ## 联合查询Union/Expect/Intersect
 - `ALL`语法不会忽略重复结果
-- `Union`/`UnionAll`两个结果的并集，`UnionAll`不会忽略重复结果
+- `Union`两个结果的并集
 - `Expect`两个结果的差
 - `Intersect`两个结果的交集
 

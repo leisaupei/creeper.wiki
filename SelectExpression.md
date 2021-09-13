@@ -22,9 +22,7 @@ public partial class PeopleModel : ICreeperModel
 查询语句中，如：
 ``` C#
 string stuNo = _context.Select<PeopleModel>().Where(a => a.Id == 1).FirstOrDefault(a => a.Stu_no);
-```
-输出的sql语句为
-``` sql
+//output:
 SELECT a."stu_no" FROM "public"."people" WHERE a."id" = 1
 ```
 此处需要遵循一个约定，所有框架使用的lambda表达式中[`ParameterExpression`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.parameterexpression?view=net-5.0)会跟随语句输出，用于数据库表的别名。
@@ -45,7 +43,7 @@ StudentModel stu = _context.Select<StudentModel>().Where(a => a.Id == 1 && a.Nam
 ```
 
 ## Where(string, params object)参数化
-Where方法支持string.Format写法
+`Where`方法支持`string.Format`写法
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().Where("a.name = {0}", "小明").FirstOrDefault();
 ```
@@ -69,7 +67,8 @@ WHERE a."id" IN (SELECT b."id" FROM "public"."student" b WHERE b."name" = '小�
 ## Any/NotAny/AnyOrDefault
 - `WhereAny`返回数据表列在传入集合内的行
 - `WhereNotAny`则与`WhereAny`相反
-- `WhereAnyOrDefault`如果传入数据为空或长度为0，则返回空集合。此处是为了少做一层判断而做的语法糖
+- `WhereAnyOrDefault`如果传入数据为空或长度为0，则返回`default`。此处是为了少做一层判断而做的语法糖
+- PostgreSQL以外数据库使用的是`IN`/`NOT IN`语法，如：`WHERE [column] IN(@p1,@p2)`
 ``` C#
 int[] ids = new int[] { 1, 2 }; 
 //可直接使用字符串WhereAny("a.id", ids)
@@ -100,12 +99,14 @@ StudentModel stu = _context.Select<StudentModel>()
     .WhereOrEnd()
     .Where(a => a.Age == 20)
     .FirstOrDefault();
-//output
-SELECT a."id", a."age", a."name" FROM "public"."student" WHERE (a."stu_no" = 1 OR a."name" = '小明') AND a."age" = 20
+//output:
+SELECT a."id", a."age", a."name" FROM "public"."student" 
+WHERE (a."stu_no" = 1 OR a."name" = '小明') AND a."age" = 20
+>>>>>>> a0284e83acdc54f77d84ac265627f4a748fd258e
 ```
 ## Where方法lambda表达式的使用支持
 ### IEnumerable.Contains
-此处与[Any](#Any/NotAny/AnyOrDefault)等价，只是将其扩展在lambda表达式中
+此处与[Any](#AnyNotAnyAnyOrDefault)等价，只是将其扩展在lambda表达式中
 ``` C#
 int[] ids = new int[] { 1, 2 }; 
 //也可非运算符'!'，!ids.Contains(a.Id)
@@ -118,6 +119,7 @@ List<StudentModel> stu = _context.Select<StudentModel>().Where(a => a.Hobby.Cont
 
 ### 字符串模糊查询Contains/StartsWith/EndsWith
 - 字符串不仅能使用包含，能使用起始于/结束于方法
+- **默认忽略大小写**，如果要使用不忽略大小写，使用`StringComparison`枚举参数`StringComparison.Ordinal`或其他不包含`IgnoreCase`成员
 - 支持该方法中`StringComparison`枚举参数，但仅限于分为名称包含`IgnoreCase`的成员和不含`IgnoreCase`成员的两种区分形式
 
 以Contains为例
@@ -126,11 +128,11 @@ List<StudentModel> stu = _context.Select<StudentModel>().Where(a => a.Name.Conta
 //output:
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" LIKE '%明%'
 ```
-使用`IgnoreCase`忽略大小写，原理只是把`LIKE`替换为`ILIKE`其余一致
+使用`Ordinal`不忽略大小写
 ``` C#
 //使用起始于时, 等价为'小%'
 List<StudentModel> stu = _context.Select<StudentModel>()
-    .Where(a => a.Name.StartsWith("小", StringComparison.OrdinalIgnoreCase)).ToList();
+    .Where(a => a.Name.StartsWith("小", StringComparison.Ordinal)).ToList();
 //output:
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" ILIKE '小%'
 ```
@@ -155,11 +157,13 @@ StudentModel stu = _context.Select<StudentModel>().Where(a => a.Name == (cond ? 
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().Where(a => a.Hobby.Length == 2).FirstOrDefault();
 ```
+> 当前仅PostgreSQL支持数组
 
 ### 数组相等
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().Where(a => a.Hobby == new[] { "跑步", "游泳" }).FirstOrDefault();
 ```
+> 当前仅PostgreSQL支持数组
 
 ### 数组索引值比较
 数据库(以Postgresql为例)索引从1开始，但此处写C#语法规则从0开始，框架自动处理+1情况
@@ -167,7 +171,7 @@ StudentModel stu = _context.Select<StudentModel>().Where(a => a.Hobby == new[] {
 var hobbies = new [] { "跑步", "游泳" }
 StudentModel stu = _context.Select<StudentModel>().Where(a => a.Hobby[0] ==  hobbies[0]).FirstOrDefault();
 ```
-
+> 当前仅PostgreSQL支持数组
 ### Coalesce语法
 假设Name在数据库是可null字段
 ``` C#
