@@ -20,7 +20,7 @@ public partial class PeopleModel : ICreeperModel
 PeopleModel people = new PeopleModel { Id = 1, Age = 25, Name = "小明" };
 //可以传入集合
 int affectedRows = _context.Update(people).Set(a => a.Name, "小云")
-    .ToAffrows(out people);//out可将原变量修改为update后的值, 也可忽略
+    .ToAffrows();
 ```
 > 注意：以此方式修改，若Table没有主键会抛出异常
 
@@ -35,7 +35,7 @@ int affectedRows = _context.Update<PeopleModel>().Set(a => a.Name, "小云").Whe
 ``` C#
 PeopleModel people = new PeopleModel { Id = 1, Age = 25, Name = "小明" };
 
-int affectedRows = _context.UpdateOnly(people);
-
-PeopleModel result = _context.UpdateOne(people);
+int affectedRows = _context.UpdateSave(people);
+//返回修改成员
+PeopleModel result = _context.UpdateSaveResult(people);
 ```
