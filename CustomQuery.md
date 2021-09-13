@@ -1,10 +1,7 @@
 # 自定义查询 
-框架提供可直接调用ADO进行查询。
-## 切换数据库主从
-使用`ICreeperContext.Get(DataBaseType)`方法可以使用其他(主从皆可)数据库配置
-``` C#
-_context.Get(DataBaseType.Secondary).ExecuteReader();
-```
+框架提供可直接调用ADO进行查询。也可直接调用存储过程、函数等。
+## 主从数据库切换
+具体可查看[主从数据库](Main-Secondary#自定义查询)
 ## ExecuteNonQuery
 ``` C#
 DbParameter[] ps = new[] {
@@ -13,9 +10,6 @@ DbParameter[] ps = new[] {
 };
 int affrows = _context.ExecuteNonQuery("update student set name = @name where id = @id", ps, CommandType.text);
 ```
-> `DbParameter`派生类以PostgreSql为例<br>
-> 如果不是使用默认数据库配置可使用`_context.GetExecute<DbName>().ExecuteNonQuery()`方法，以下同理
-
 ## ExecuteScalar
 ``` C#
 DbParameter[] ps = new[] { new NpgsqlParameter("id", 1) };
@@ -23,7 +17,7 @@ string name = _context.ExecuteScalar<string>("select id from student where id = 
 ```
 
 ## ExecuteReader
-查询包含几个语法糖
+此处包含几个语法糖
 ### 返回单行ExecuteReaderFirst
 ``` C#
 DbParameter[] ps = new[] { new NpgsqlParameter("id", 1) };
@@ -38,9 +32,13 @@ DbParameter[] ps = new[] { new NpgsqlParameter("id", 1) };
 ```
 > 接收泛型与`ToList<T>`使用一致，详见[查询表达式-查询返回类型](Select#查询返回类型)
 
-### 使用管道查询ExecuteReaderPipe
-返回修改行数和返回结果集不能混合使用，如果混合使用会抛出[NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=net-5.0)异常
+### 管道ExecuteReaderPipe
+此模式是把所有SQL语句合并统一至数据库执行，统一返回结果使用`DbDataReader.NextResult()`读取结果集。所以返回修改行数和返回结果集不能混合使用，如果混合使用会抛出[NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=net-5.0)异常
+> Access/Oracle不支持此方法
 #### 查询
+- 此处`Pipe`方法也支持泛型<br>
+- 返回集合类型是`object[]`，使用强制转化为需要使用的类型即可<br>
+- 只支持皆为返回受影响行数或皆为返回集合，不支持返回受影响行数和集合混合返回
 ``` C#
 ISqlBuilder[] sqls = new ISqlBuilder[] {
     _context.Select<StudentModel>().WhereAny(a => a.Id, new[] { StuPeopleId1, StuPeopleId2 }).ToListPipe(),
@@ -51,9 +49,7 @@ object[] obj = _context.ExecuteReaderPipe(sqls);
 List<StudentModel> info1 = (obj[0] as object[]).OfType<StudentModel>().ToList();
 (Guid, string) info2 = ((Guid, string))obj[1];
 ```
-> - 此处`Pipe`方法也支持泛型<br>
-> - 返回集合类型是`object[]`，使用强制转化为需要使用的类型即可<br>
-> - 只支持皆为返回受影响行数或皆为返回集合，不支持返回受影响行数和集合混合返回
+
 
 #### 更新/插入/删除
 ``` C#
@@ -64,6 +60,17 @@ ISqlBuilder[] sqls = new ISqlBuilder[] {
 };
 object[] obj = _context.ExecuteReaderPipe(sqls);
 var affrows = obj.OfType<int>().Sum();
+```
+### 长连接ExecutePipe
+此模式是打开连接，执行多个SQL语句后关闭
+```C#
+var total = 0;
+var affrows = 0;
+Context.ExecutePipe(execute =>
+{
+	total = execute.Select<StudentModel>().Count();
+	affrows = execute.Update<StudentModel>().Set(a => a.Name, "小明").Where(a => a.Id == 1).ToAffrows();
+});
 ```
 ### 自定义ExecuteReader
 此处是最基础的`DataReader`操作

@@ -20,25 +20,7 @@ public partial class StudentModel : ICreeperModel
     public Guid Teacher_id { get; set; }
 }
 ```
-## 主从数据库切换By
-根据场景选择查询的主/从数据库，优先使用全局数据库主从策略，详见[依赖注入](DI)
-``` C#
-public enum DataBaseType
-{
-	/// <summary>
-	/// 根据<see cref="DataBaseTypeStrategy"/>主从策略选择
-	/// </summary>
-	Default = 0,
-	/// <summary>
-	/// 主库
-	/// </summary>
-	Main = 1,
-	/// <summary>
-	/// 从库
-	/// </summary>
-	Secondary
-}
-```
+
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().Where(a => a.Id == 1).By(DataBaseType.Main).FirstOrDefault();
 ```

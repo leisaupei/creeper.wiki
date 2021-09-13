@@ -16,7 +16,7 @@
 StudentModel stu = _context.Select<StudentModel>(a => a.Id == 1).ByCache(TimeSpan.FromMinutes(1)).FirstOrDefault();
 ```
 
-## API
+## Cache API
 |	Method		|	Return		|	Parameters				|	Description	|
 |	:---------	|	:-----		|	:------------			|	:--------	|
 |	ExpireSeconds(Property)	|	int	|	-	|	全局过期时间，单位：秒	|

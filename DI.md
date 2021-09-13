@@ -1,4 +1,5 @@
 # DependencyInjection依赖注入
+## AddCreeper
 ``` C#
 public void ConfigureServices(IServiceCollection services)
 {
@@ -33,7 +34,7 @@ public void ConfigureServices(IServiceCollection services)
 > - `context.UseCache<DbCache>()`参阅[数据库缓存](DbCache)
 > - `PostgreSqlContext`参阅[CreeperContext说明](DB-First)
 > 
-### Controller或其他注入类
+## Controller或其他注入类
 ``` C#
 public class SomeController : Controller
 {
@@ -56,3 +57,13 @@ public class SomeController : Controller
     }
 }
 ```
+## CreeperContext API
+|	Method							|	Parameters				|	Description	|
+|	:---------						|	:------------			|	:--------	|
+|	UseCache						|	\<Creeper.Driver.ICeeperCache\>			|	设置数据库缓存对象	|
+|	UseStrategy						|	Creeper.Generic.DataBaseTypeStrategy	|	设置数据库主从策略	|
+|	UseConnectionString				|	string					|	设置主库	|
+|	UseSecondaryConnectionString	|	params string[]			|	设置多个从库	|
+|	UseConnectionOptions			|	Action\<DbConnection\>	|	DbConnection设置	|
+|	UseGemotry						|	-						|	使用空间数据类型(仅供MySQL选填)	|
+|	SetColumnNameStyle				|	Creeper.Generic.ColumnNameStyle			|	设置数据库字段命名规范(Oracle必填)	|

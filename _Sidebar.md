@@ -12,4 +12,5 @@
 - [增补](Upsert.)
 - [事务](Transaction)
 - [数据库缓存](DbCache)
+- [主从数据库策略](Main-Secondary)
 - [CLR](CLR)

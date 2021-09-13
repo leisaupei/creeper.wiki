@@ -36,9 +36,7 @@ SELECT a."stu_no" FROM "public"."people" WHERE a."id" = 1
 ``` C#
 PeopleModel stuNo = _context.Select<PeopleModel>()
     .Where(a => a.Id == 1).Where(a => a.Name == "小明").FirstOrDefault(a => a.Stu_no);
-```
-输出的sql语句为
-``` sql
+//output:
 SELECT a."stu_no" FROM "public"."people" WHERE a."id" = 1 AND a."name" = '小明'
 ```
 ## 普通查询
@@ -62,9 +60,7 @@ StudentModel stu = _context.Select<StudentModel>().Where("a.name = {0}", "小明
 StudentModel stu = _context.Select<StudentModel>()
     .WhereIn(a => a.Id, _context.Select<StudentModel>().Field(b => b.Id).Where(b => b.Name == "小明"))
     .FirstOrDefault();
-```
-输出sql语句为
-``` sql
+//output:
 SELECT a."id", a."age", a."name" FROM "public"."student" 
 WHERE a."id" IN (SELECT b."id" FROM "public"."student" b WHERE b."name" = '小明')
 ```
@@ -78,10 +74,10 @@ WHERE a."id" IN (SELECT b."id" FROM "public"."student" b WHERE b."name" = '小�
 int[] ids = new int[] { 1, 2 }; 
 //可直接使用字符串WhereAny("a.id", ids)
 List<StudentModel> stu = _context.Select<StudentModel>().WhereAny(a => a.Id, ids).ToList();
-```
-输出的sql语句为(以Postgresql为例)
-``` sql
+//output(postgresql)
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE id = ANY(ARRAY[1,2])
+//output(except for postgresql)
+SELECT a."id", a."age", a."name" FROM "student" WHERE id in (1,2)
 ```
 
 ## Exists/NotExists
@@ -89,9 +85,7 @@ SELECT a."id", a."age", a."name" FROM "public"."student" WHERE id = ANY(ARRAY[1,
 StudentModel stu = _context.Select<StudentModel>()
     .WhereExists(_context.Select<StudentModel>().Where(a => a.Name == "小明"))
     .FirstOrDefault();
-```
-输出的sql语句为
-``` sql
+//output:
 SELECT a."id", a."age", a."name" FROM "public"."student" 
 WHERE EXISTS (SELECT 1 FROM "public"."student" WHERE a."name" = '小明') LIMIT 1
 ```
@@ -106,9 +100,7 @@ StudentModel stu = _context.Select<StudentModel>()
     .WhereOrEnd()
     .Where(a => a.Age == 20)
     .FirstOrDefault();
-```
-输出的sql语句为
-``` sql
+//output
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE (a."stu_no" = 1 OR a."name" = '小明') AND a."age" = 20
 ```
 ## Where方法lambda表达式的使用支持
@@ -131,9 +123,7 @@ List<StudentModel> stu = _context.Select<StudentModel>().Where(a => a.Hobby.Cont
 以Contains为例
 ``` C#
 List<StudentModel> stu = _context.Select<StudentModel>().Where(a => a.Name.Contains("明")).ToList();
-```
-输出sql语句为
-``` sql
+//output:
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" LIKE '%明%'
 ```
 使用`IgnoreCase`忽略大小写，原理只是把`LIKE`替换为`ILIKE`其余一致
@@ -141,9 +131,7 @@ SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" LIKE '%�
 //使用起始于时, 等价为'小%'
 List<StudentModel> stu = _context.Select<StudentModel>()
     .Where(a => a.Name.StartsWith("小", StringComparison.OrdinalIgnoreCase)).ToList();
-```
-输出sql语句为
-``` sql
+//output:
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" ILIKE '小%'
 ```
 其他方法`Contains`使用一致不过多赘述
