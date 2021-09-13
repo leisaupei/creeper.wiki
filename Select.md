@@ -21,7 +21,7 @@ public partial class StudentModel : ICreeperModel
 }
 ```
 ## 主从数据库切换By
-根据场景选择查询的主/从数据库，优先使用全局数据库主从策略，详见[配置CreeperContext-Startup](./../README.md#Startup)
+根据场景选择查询的主/从数据库，优先使用全局数据库主从策略，详见[依赖注入](DI)
 ``` C#
 public enum DataBaseType
 {
@@ -47,7 +47,7 @@ StudentModel stu = _context.Select<StudentModel>().Where(a => a.Id == 1).By(Data
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().Where(a => a.Id == 1).FirstOrDefault();
 ```
-> ``Where``更多用法详见[查询表达式](./SelectExpression.md)
+> `Where`更多用法详见[查询表达式](SelectExpression)
 
 ## 查询多条数据ToList
 查询people表返回Name为小明的多条记录
@@ -97,12 +97,12 @@ List<Dictonary<string, object>> stus = _context.Select<StudentModel>()
     .ToList<Dictonary<string, object>>(@"a.""stu_no"", a.""name""");
 ```
 
-## 关联查询UnionToList/UnionFirstOrDefault
-> 用法见[关联查询](./JoinQuery.md)
-## 自定义查询PipeToList/PipeFirstOrDefault
-> 用法见[自定义查询](./CustomQuery.md)
+## 关联查询UnionToList/FirstOrDefaultUnion
+> 用法见[关联查询](JoinQuery)
+## 自定义查询ToListPipe/FirstOrDefaultPipe
+> 用法见[自定义查询](CustomQuery)
 ## 汇总Avg/Min/Max/Sum/Count
-- ``Avg``/``Min``/``Max``/``Sum``还有``defaultValue``参数，数据为``null``时取该值，也可使用可空类型接收``<decimal?>``
+- `Avg`/`Min`/`Max`/`Sum`还有`defaultValue`参数，数据为`null`时取该值，也可使用可空类型接收`<decimal?>`
 - 可使用COALESCE语法规则
 
 学生总数
@@ -122,11 +122,11 @@ decimal avgAge = _context.Select<StudentModel>().Avg<decimal>(a => a.Age ?? 0);
 decimal avgAge = _context.Select<StudentModel>().Avg<decimal>(a => a.Age, 0);
 ```
 
-> 除了``Count``以外其他字段直接用lambda表达式selector即可
+> 除了`Count`以外其他字段直接用lambda表达式selector即可
 > 
-> 注意区分``Coalesce``语法与``defaultValue``语法
+> 注意区分`Coalesce`语法与`defaultValue`语法
 ## 排序OrderBy(升序)/OrderByDescending(降序)
-多个``OrderBy``/``OrderByDescending``方法以','分隔输出
+多个`OrderBy`/`OrderByDescending`方法以','分隔输出
 ### 单级排序
 查询people表根据Create_time降序后返回第1条记录
 ``` C#
@@ -143,7 +143,7 @@ StudentModel stu = _context.Select<StudentModel>().OrderByDescending(a => a.Crea
 ```
 
 ## 分组查询GroupBy
-多个``GroupBy``方法以英文','分隔输出
+多个`GroupBy`方法以英文','分隔输出
 ### 单条件分组
 查出各班级人数
 ``` C#
@@ -164,13 +164,13 @@ List<(Guid gradeId, int age, long count)> stat = _context.Select<StudentModel>()
     .GroupBy(a => a.Grade_id).Having("COUNT(1) > 10")
     .ToList<(Guid, int, long)>(@"a.""grade_id"", a.""age"", COUNT(1)");
 ```
-> 因为``Having``条件一般是自定义的聚合条件，所以目前仅支持字符串
+> 因为`Having`条件一般是自定义的聚合条件，所以目前仅支持字符串
 
 ## 分页查询Take/Skip/Page
 使用的是Linq的语法，结合场景增加Page方法
-- ``Skip(int)``等同于``Offset``
-- ``Take(int)``等同于``Limit``
-- ``Page(int,int)``就是``Offet``与``Limit``结合，实现分页效果
+- `Skip(int)`等同于`Offset`
+- `Take(int)`等同于`Limit`
+- `Page(int,int)`就是`Offet`与`Limit`结合，实现分页效果
 
 返回页码是1, 分页大小是10的场景：
 ``` C#
@@ -181,10 +181,11 @@ List<StudentModel> stus = _context.Select<StudentModel>().OrderBy(a => a.Stu_no)
 List<StudentModel> stus = _context.Select<StudentModel>().OrderBy(a => a.Stu_no).Skip(10).Take(10).ToList();
 ```
 
-## 联合查询Union/UnionAll/Expect/Intersect
-- ``Union``/``UnionAll``两个结果的并集，``UnionAll``不会忽略重复结果
-- ``Expect``两个结果的差
-- ``Intersect``两个结果的交集
+## 联合查询Union/Expect/Intersect
+- `ALL`语法不会忽略重复结果
+- `Union`/`UnionAll`两个结果的并集，`UnionAll`不会忽略重复结果
+- `Expect`两个结果的差
+- `Intersect`两个结果的交集
 
 找出学号前5人和后5人
 ``` C#
@@ -194,7 +195,7 @@ List<StudentModel> stus = _context.Select<StudentModel>().OrderBy(a => a.Stu_no)
 > 其他方法的写法都与这个一致，可按照实际场景选择合适的方法 
 
 ## 随机抽样TableSampleSystem
-- 大量数据中随机抽取样本数据，性能比``ORDER BY RANDOM()``高。
+- 大量数据中随机抽取样本数据，性能比`ORDER BY RANDOM()`高。
 
 随机查出5名学生，如:
 ``` C#

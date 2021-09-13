@@ -1,4 +1,5 @@
 # 条件表达式
+
 > 此处示例查询语句只是为了描述写法，而并非根据真实业务场景还原。
 
 示例实体类
@@ -17,7 +18,29 @@ public partial class PeopleModel : ICreeperModel
     public string[] Hobby { get; set; }
 }
 ```
+## Lamda表达式
+查询语句中，如：
+``` C#
+string stuNo = _context.Select<PeopleModel>().Where(a => a.Id == 1).FirstOrDefault(a => a.Stu_no);
+```
+输出的sql语句为
+``` sql
+SELECT a."stu_no" FROM "public"."people" WHERE a."id" = 1
+```
+此处需要遵循一个约定，所有框架使用的lambda表达式中[`ParameterExpression`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.parameterexpression?view=net-5.0)会跟随语句输出，用于数据库表的别名。
+> 查询语句输出都附带别名，泛型主表默认别名是`a`。关联查询别名使用者可自定义
 
+## Where条件
+每个`Where`方法之间是用`AND`连接
+- 使用[`WhereOrStart/WhereOrEnd`](#whereorstartwhereorend)情况除外
+``` C#
+PeopleModel stuNo = _context.Select<PeopleModel>()
+    .Where(a => a.Id == 1).Where(a => a.Name == "小明").FirstOrDefault(a => a.Stu_no);
+```
+输出的sql语句为
+``` sql
+SELECT a."stu_no" FROM "public"."people" WHERE a."id" = 1 AND a."name" = '小明'
+```
 ## 普通查询
 ``` C#
 StudentModel stu = _context.Select<StudentModel>().Where(a => a.Id == 1 && a.Name == "小明").FirstOrDefault();
@@ -29,7 +52,7 @@ Where方法支持string.Format写法
 StudentModel stu = _context.Select<StudentModel>().Where("a.name = {0}", "小明").FirstOrDefault();
 ```
 > 以参数化传入，即使数据库语句中需要带有单引号的格式，在这里也不需要添加单引号。<br>
-> 错误写法：``Where("a.id = '{0}'", "小明")``
+> 错误写法：`Where("a.id = '{0}'", "小明")`
 
 ## In/NotIn
 使用的是数据库in/not in的语法
@@ -48,9 +71,9 @@ WHERE a."id" IN (SELECT b."id" FROM "public"."student" b WHERE b."name" = '小�
 > 使用的Field方法是用于返回一列使用，而且会取ParameterExpression中的b作为该sql语句表的别名，所以后面的Where方法需要用b.Name来表示
 
 ## Any/NotAny/AnyOrDefault
-- ``WhereAny``返回数据表列在传入集合内的行
-- ``WhereNotAny``则与``WhereAny``相反
-- ``WhereAnyOrDefault``如果传入数据为空或长度为0，则返回空集合。此处是为了少做一层判断而做的语法糖
+- `WhereAny`返回数据表列在传入集合内的行
+- `WhereNotAny`则与`WhereAny`相反
+- `WhereAnyOrDefault`如果传入数据为空或长度为0，则返回空集合。此处是为了少做一层判断而做的语法糖
 ``` C#
 int[] ids = new int[] { 1, 2 }; 
 //可直接使用字符串WhereAny("a.id", ids)
@@ -74,7 +97,7 @@ WHERE EXISTS (SELECT 1 FROM "public"."student" WHERE a."name" = '小明') LIMIT 
 ```
 
 ## WhereOrStart/WhereOrEnd
-此方法用于把``Where``与``Where``之间的连接变为Or
+此方法用于把`Where`与`Where`之间的连接变为Or
 ``` C#
 StudentModel stu = _context.Select<StudentModel>()
     .WhereOrStart()
@@ -103,7 +126,7 @@ List<StudentModel> stu = _context.Select<StudentModel>().Where(a => a.Hobby.Cont
 
 ### 字符串模糊查询Contains/StartsWith/EndsWith
 - 字符串不仅能使用包含，能使用起始于/结束于方法
-- 支持该方法中``StringComparison``枚举参数，但仅限于分为名称包含``IgnoreCase``的成员和不含``IgnoreCase``成员的两种区分形式
+- 支持该方法中`StringComparison`枚举参数，但仅限于分为名称包含`IgnoreCase`的成员和不含`IgnoreCase`成员的两种区分形式
 
 以Contains为例
 ``` C#
@@ -113,7 +136,7 @@ List<StudentModel> stu = _context.Select<StudentModel>().Where(a => a.Name.Conta
 ``` sql
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" LIKE '%明%'
 ```
-使用``IgnoreCase``忽略大小写，原理只是把``LIKE``替换为``ILIKE``其余一致
+使用`IgnoreCase`忽略大小写，原理只是把`LIKE`替换为`ILIKE`其余一致
 ``` C#
 //使用起始于时, 等价为'小%'
 List<StudentModel> stu = _context.Select<StudentModel>()
@@ -123,7 +146,7 @@ List<StudentModel> stu = _context.Select<StudentModel>()
 ``` sql
 SELECT a."id", a."age", a."name" FROM "public"."student" WHERE a."name" ILIKE '小%'
 ```
-其他方法``Contains``使用一致不过多赘述
+其他方法`Contains`使用一致不过多赘述
 
 ### 委托/方法
 ``` C#

@@ -1,4 +1,4 @@
-# 增补
+# Upsert
 示例实体类
 ``` C#
 [CreeperTable(@"""public"".""people""")]

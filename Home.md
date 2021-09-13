@@ -10,7 +10,7 @@
 [![Creeper.SqlServer](https://img.shields.io/nuget/v/Creeper.SqlServer.svg?label=Creeper.SqlServer&logo=nuget)](https://www.nuget.org/packages/Creeper.SqlServer)
 1. 基于.NetStandard2.1的轻量级ORM框架。
 2. 适配多种支持的不同种类数据库开发场景。
-3. 自带Entity生成器，一键即可生成数据库模型代码。
+3. DBFirst，自带Entity生成器，一键即可生成数据库模型代码。
 4. 支持单条记录的自定义数据库缓存，可自定义缓存策略。
 5. 支持一主多从数据库策略，自由切换主从。
 6. 所有查询支持异步方法。
@@ -18,7 +18,7 @@
 
 # 如何开始？
 
-推荐使用[DB First工具](DB-First)直接开始
+[安装](Install)
 ## 配置DbContext
 
 ### Startup
@@ -52,9 +52,10 @@ public void ConfigureServices(IServiceCollection services)
     });
 }
 ```
-> ``context.UseCache<DbCache>()``参阅[数据库缓存](DbCache)
 
-> ``PostgreSqlContext``参阅[DbContext说明](CreeperContext)
+> - `context.UseCache<DbCache>()`参阅[数据库缓存](DbCache)
+> - `PostgreSqlContext`参阅[CreeperContext说明](DB-First)
+> 
 ### Controller或其他注入类
 ``` C#
 public class SomeController : Controller

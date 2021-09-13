@@ -1,4 +1,4 @@
-# 删除
+# Delete
 ``` C#
 [CreeperTable(@"""public"".""people""")]
 public partial class PeopleModel : ICreeperModel

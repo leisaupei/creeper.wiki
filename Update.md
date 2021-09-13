@@ -1,4 +1,4 @@
-# 更新
+# Update
 示例实体类
 ``` C#
 [CreeperTable(@"""public"".""people""")]
@@ -28,7 +28,7 @@ int affectedRows = _context.Update(people).Set(a => a.Name, "小云")
 ``` C#
 int affectedRows = _context.Update<PeopleModel>().Set(a => a.Name, "小云").Where(a => a.Id == 1).ToAffrows();
 ```
-> Where更多用法详见[查询表达式](./SelectExpression.md)
+> Where更多用法详见[查询表达式](SelectExpression)
 
 ## 覆盖
 根据主键全量更新其他字段
