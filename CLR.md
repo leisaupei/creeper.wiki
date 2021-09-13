@@ -31,9 +31,9 @@
 |	inet							|	IPAddress					|				|
 |	cidr							|	(IPAddress, int)			|				|
 |	bit/varbit						|	BitArray					|	bit(1)DataReader返回值为bool类型，框架会转成BitArray类型，流类型建议使用bytea		|
-|	[enum type]						|	Enum							|	自定义枚举类型$^{[1]}$	| 
+|	[enum type]						|	Enum							|	自定义枚举类型<sup>[1](CLR#解析)</sup>	| 
 |	[array type]					|	\[\]\(多维\[,,\]\)			|	支持多维数组	| 
-|	[composite type]				|	struct对象					|	支持复合类型$^{[2]}$	| 
+|	[composite type]				|	struct对象					|	支持复合类型<sup>2</sup>	| 
 
 ## MySql
 |	MySQL类型						|	.net类型					|	备注		|
@@ -47,7 +47,7 @@
 |	datetime/date/timestamp			|	DateTime	|		|
 |	decimal/numberic				|	decimal		|		|
 |	double							|	double		|		|
-|	enum							|	Enum		|	支持枚举类型$^{[1]}$，元素需要符合C#成员命名规则	|
+|	enum							|	Enum		|	支持枚举类型<sup>1</sup>，元素需要符合C#成员命名规则	|
 |	float							|	float		|		|
 |	real							|	double		|		|
 |	smallint/year					|	short		|		|
