@@ -2,7 +2,7 @@
 ## 使用方法
 
 此处仅展示用法，与实际应用场景无关。
-### 自主判断事务操作
+## 自主判断事务操作
 
 ``` C#
 ICreeperExecute execute = _context.BeginTransaction();
@@ -22,7 +22,7 @@ else
     execute.RollbackTransation();
 }
 ```
-### 语法糖
+## 语法糖
 
 `Action`抛出异常会调用`RollbackTransaction`回滚事务，否则调用
 `CommitTransation`提交事务。

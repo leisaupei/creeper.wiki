@@ -13,10 +13,10 @@ public partial class PeopleModel : ICreeperModel
     public string Name { get; set; }
 }
 ```
-
-> Guid主键：忽略默认使用`Guid.NewGuid()` <br>
-> 自增主键：如果是`default`，则忽略，否则会取该值存入数据库（**并不建议显式赋值自增主键**）<br>
-> 表示创建时间字段：名称为`create_time`/`createtime`(忽略大小写)的非空字段，如果是`default`会主动赋值为`DateTime.Now`
+## 规则
+- 随机主键：若类型是`Guid`可忽略，框架会使用`Guid.NewGuid()`自动生成；其他需要显式赋值 <br>
+- 自增主键：如果是`default`，则忽略，否则会取该值存入数据库（**并不建议显式赋值自增主键**）<br>
+- 表示创建时间字段：名称为`create_time`/`createtime`(忽略大小写)的非空字段，如果是`default`会主动赋值为`DateTime.Now`
 ## Insert插入后返回实体类
 ``` C#
 var people = new PeopleModel
@@ -49,7 +49,7 @@ int affectedRows = _context.InsertRange(peoples, singleCommand: true);
 ```
 
 ## 根据条件插入
-当Name为小明的数据不存在时，插入people
+当`Name`为小明的数据不存在时，插入`people`
 ``` C#
 PeopleModel people = new PeopleModel { Age = 25, Name = "小明" });
 int affectedRows = _context.Insert<PeopleModel>().Set(people)

@@ -21,7 +21,7 @@
 #### 多个数据库
 `dotnet bin\Debug\net5.0\Creeper.Generator.dll -o D:\TestCreeper -p TestCreeper -s t --b source=localhost:5432;user=postgres;pwd=123456;db=postgres;name=MyPgTest;type=postgresql source=localhost:3306;user=mysql;pwd=123456;db=mysql_db;name=MySqlTest;type=mysql`
 
-### 成员命名规则
+## 成员命名规则
 - 命名空间格式：按照“项目名称.后缀”。
 - 实体类格式：`Schema`（如果有）+`TableName`（使用驼峰命名规范，会将下划线命名规范转为驼峰）+后缀。目录`Model/Build`
 - 实体类成员：按照数据库写法仅首字母大写。下划线`_`会始终输出到属性名称中。

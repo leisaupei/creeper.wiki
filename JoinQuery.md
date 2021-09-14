@@ -42,9 +42,9 @@ public partial class TeacherModel : ICreeperModel
 
 ## 单级联表查询
 返回班级名称是软件技术的所有学生
-- 注意此处`(a,b)`代表了两个表的别名，详见[条件表达式](SelectExpression) <br>
-- 在条件`Where<GradeModel>`需要检索`b`表用到字段时，需要添加`b`表泛型，且lambda表达式需要以b为[`ParameterExpression`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.parameterexpression?view=net-5.0)，需要符合别名规范，详见[Lambda表达式](SelectExpression#Lamda表达式)
-- `ToList`方法只会返回主表的所有列。如需返回关联表，详见[输出关联表](JoinQuery#输出关联表)
+- 注意此处`(a,b)`代表了两个表的别名，详见[注意事项-Lambda表达式](Attention#Lamda表达式) <br>
+- 在条件`Where<GradeModel>`需要检索`b`表用到字段时，需要添加`b`表泛型，且lambda表达式需要以b为[`ParameterExpression`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.parameterexpression?view=net-5.0)，需要符合别名规范，详见[注意事项-Lambda表达式](Attention#Lamda表达式)
+- `ToList`方法只会返回主表的所有列。如需返回关联表，详见下方[输出关联表](JoinQuery#输出关联表)
 ``` C#
 List<StudentModel> stus = _context.Select<StudentModel>()
     //此处可变化连表方式, 支持LeftJoin/RightJoin/LeftOutJoin/RightOutJoin
@@ -57,7 +57,7 @@ List<StudentModel> stus = _context.Select<StudentModel>()
 ## 多级联表查询
 查出名字是小明所在班级教师的名称
 - 此处`InnerJoin<T1>`和`InnerJoin<T1, T2>`，前者是关联主表，后者是需要关联次表的情况下使用
-- 关联此表的[`ParameterExpression`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.parameterexpression?view=net-5.0)需要符合别名规范，详见[Lambda表达式](SelectExpression#Lamda表达式)
+- 关联此表的[`ParameterExpression`](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.parameterexpression?view=net-5.0)需要符合别名规范，详见[Lambda表达式](Attention#Lamda表达式)
 ``` C#
 TeacherModel teacher = _context.Select<TeacherModel>()
     .InnerJoin<GradeModel>((a, b) => a.Id == b.Teacher_id))
@@ -75,10 +75,8 @@ List<(StudentModel, GradeModel)> stus = _context.Select<StudentModel>()
     .Where<GradeModel>(b => b.Name == "软件技术")
     //此处改为UnionToList输出
     //同时使用泛型接收，此处语法糖等同于使用ToList<(StudentModel, GradeModel)>();
-    .UnionToList<GradeModel>();
-```
-或者
-``` C#
+    .ToListUnion<GradeModel>();
+
 (TeacherModel, GradeModel, StudentModel) result = _context.Select<TeacherModel>()
     .InnerJoinUnion<GradeModel>((a, b) => a.Id == b.Teacher_id))
     .InnerJoinUnion<GradeModel, StudentModel>((b, c) => b.Id = c.Grade_id)

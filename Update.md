@@ -1,4 +1,4 @@
-# Update
+# Update更新
 示例实体类
 ``` C#
 [CreeperTable(@"""public"".""people""")]

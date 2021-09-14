@@ -146,6 +146,6 @@ SQLite数据类型属于亲和类型，因为C#表现形式不一样，所以在
 |	超链接				|	string			|		|
 |	计算				|	-				|	只读类型	|
 
-## 解析
-> 1. CLI工具数据库枚举类型统一生成到`Model/_Enums.cs`
-> 2. CLI工具数据库复合类型统一生成到`Model/_Composites.cs`
+## 说明
+1. CLI工具数据库枚举类型统一生成到`Model/_Enums.cs`
+2. CLI工具数据库复合类型统一生成到`Model/_Composites.cs`
