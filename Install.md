@@ -14,4 +14,4 @@ dotnet add package Creeper.PostgreSql
 |	Access			|	Microsoft Access 2007+		|	[![Creeper.Access](https://img.shields.io/nuget/v/Creeper.Access.svg?label=Creeper.Access&logo=nuget)](https://www.nuget.org/packages/Creeper.Access)	|
 |	SQLite			|	SQLite3+					|	[![Creeper.Sqlite](https://img.shields.io/nuget/v/Creeper.Sqlite.svg?label=Creeper.Sqlite&logo=nuget)](https://www.nuget.org/packages/Creeper.Sqlite)	|
 |	Oracle			|	Oracle 12c+					|	[![Creeper.Oracle](https://img.shields.io/nuget/v/Creeper.Oracle.svg?label=Creeper.Oracle&logo=nuget)](https://www.nuget.org/packages/Creeper.Oracle)	|
-> [CLR Support](CLR)
+> [CLR Types Support](CLR-Types)
