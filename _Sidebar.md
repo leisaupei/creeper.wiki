@@ -13,5 +13,5 @@
 - [事务](Transaction)
 - [数据库缓存](DbCache)
 - [主从数据库策略](Main-Secondary)
-- [CLR-Types](CLR)
+- [CLR Types](CLR)
 - [注意事项](Attention)
